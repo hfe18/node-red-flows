@@ -1,0 +1,528 @@
+[
+    {
+        "id": "tab-main",
+        "type": "tab",
+        "label": "Plant Monitor"
+    },
+    {
+        "id": "inject-timer",
+        "type": "inject",
+        "z": "tab-main",
+        "name": "Every 1.5s",
+        "repeat": "1.5",
+        "once": true,
+        "onceDelay": 0.1,
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "fn-generate"
+            ]
+        ]
+    },
+    {
+        "id": "fn-generate",
+        "type": "function",
+        "z": "tab-main",
+        "name": "Generate sensor data",
+        "func": "function rand(lo, hi) {\n  return Math.round((lo + Math.random() * (hi - lo)) * 10) / 10;\n}\nmsg.payload = {\n  current:   rand(8, 22),\n  temp:      rand(40, 90),\n  vibration: rand(1, 12),\n  pressure:  rand(2, 8)\n};\nreturn msg;",
+        "outputs": 1,
+        "x": 340,
+        "y": 100,
+        "wires": [
+            [
+                "fn-current",
+                "fn-temp",
+                "fn-vib",
+                "fn-pres",
+                "fn-chart"
+            ]
+        ]
+    },
+    {
+        "id": "fn-current",
+        "type": "function",
+        "z": "tab-main",
+        "name": "Extract current",
+        "func": "msg.payload = msg.payload.current;\nreturn msg;",
+        "outputs": 1,
+        "x": 570,
+        "y": 60,
+        "wires": [
+            [
+                "gauge-current"
+            ]
+        ]
+    },
+    {
+        "id": "gauge-current",
+        "type": "ui-gauge",
+        "z": "tab-main",
+        "name": "Motor Current",
+        "group": "grp-gauges",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "5",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Motor Current",
+        "alwaysShowTitle": false,
+        "units": "A",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#1d9e75",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "15",
+                "color": "#ef9f27",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "22",
+                "color": "#e24b4a",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 30,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 790,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn-temp",
+        "type": "function",
+        "z": "tab-main",
+        "name": "Extract temp",
+        "func": "msg.payload = msg.payload.temp;\nreturn msg;",
+        "outputs": 1,
+        "x": 560,
+        "y": 130,
+        "wires": [
+            [
+                "gauge-temp"
+            ]
+        ]
+    },
+    {
+        "id": "gauge-temp",
+        "type": "ui-gauge",
+        "z": "tab-main",
+        "name": "Temperature",
+        "group": "grp-gauges",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "5",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#1d9e75",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "70",
+                "color": "#ef9f27",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "90",
+                "color": "#e24b4a",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 120,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 780,
+        "y": 130,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn-vib",
+        "type": "function",
+        "z": "tab-main",
+        "name": "Extract vibration",
+        "func": "msg.payload = msg.payload.vibration;\nreturn msg;",
+        "outputs": 1,
+        "x": 570,
+        "y": 200,
+        "wires": [
+            [
+                "gauge-vib"
+            ]
+        ]
+    },
+    {
+        "id": "gauge-vib",
+        "type": "ui-gauge",
+        "z": "tab-main",
+        "name": "Vibration",
+        "group": "grp-gauges",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "5",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Vibration",
+        "alwaysShowTitle": false,
+        "units": "mm/s",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#1d9e75",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "8",
+                "color": "#ef9f27",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "14",
+                "color": "#e24b4a",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 20,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 780,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn-pres",
+        "type": "function",
+        "z": "tab-main",
+        "name": "Extract pressure",
+        "func": "msg.payload = msg.payload.pressure;\nreturn msg;",
+        "outputs": 1,
+        "x": 570,
+        "y": 270,
+        "wires": [
+            [
+                "gauge-pres"
+            ]
+        ]
+    },
+    {
+        "id": "gauge-pres",
+        "type": "ui-gauge",
+        "z": "tab-main",
+        "name": "Pump Pressure",
+        "group": "grp-gauges",
+        "order": 4,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "3",
+        "height": "5",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Pump Pressure",
+        "alwaysShowTitle": false,
+        "units": "bar",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#1d9e75",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "5",
+                "color": "#ef9f27",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "7.5",
+                "color": "#e24b4a",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": 10,
+        "sizeThickness": "",
+        "sizeGap": "",
+        "sizeKeyThickness": "",
+        "className": "",
+        "x": 790,
+        "y": 270,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn-chart",
+        "type": "function",
+        "z": "tab-main",
+        "name": "Format chart series",
+        "func": "var d = msg.payload;\nvar messages = [\n  { payload: d.current,   topic: 'Current (A)'    },\n  { payload: d.temp,      topic: 'Temp (°C)'      },\n  { payload: d.vibration, topic: 'Vibration'       },\n  { payload: d.pressure,  topic: 'Pressure (bar)' }\n];\nreturn [messages];",
+        "outputs": 1,
+        "x": 570,
+        "y": 360,
+        "wires": [
+            [
+                "chart-trend"
+            ]
+        ]
+    },
+    {
+        "id": "chart-trend",
+        "type": "ui-chart",
+        "z": "tab-main",
+        "group": "grp-chart",
+        "name": "Trend Chart",
+        "label": "Sensor Trend",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "HH:mm:ss",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": "",
+        "stackSeries": false,
+        "pointRadius": "",
+        "showLegend": true,
+        "removeOlder": "",
+        "removeOlderPoints": "",
+        "colors": [
+            "#378add",
+            "#ef9f27",
+            "#1d9e75",
+            "#d4537e",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000",
+            "#000000"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "6",
+        "className": "",
+        "interpolation": "linear",
+        "x": 790,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "grp-gauges",
+        "type": "ui-group",
+        "name": "Live Gauges",
+        "page": "ui-page-1",
+        "width": "12",
+        "height": "5",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "grp-chart",
+        "type": "ui-group",
+        "name": "Trend",
+        "page": "a93d6895ad6754d6",
+        "width": "12",
+        "height": "6",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "ui-page-1",
+        "type": "ui-page",
+        "name": "Plant Monitor",
+        "ui": "ui-base-1",
+        "path": "/",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ui-theme-1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "a93d6895ad6754d6",
+        "type": "ui-page",
+        "name": "Pageko",
+        "ui": "ui-base-1",
+        "path": "/page2",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ui-theme-1",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ui-base-1",
+        "type": "ui-base",
+        "name": "trandeko",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 5,
+        "showDisconnectNotification": true,
+        "allowInstall": true
+    },
+    {
+        "id": "ui-theme-1",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#1a1a2e",
+            "primary": "#378ADD",
+            "bgPage": "#16213e",
+            "groupBg": "#1a1a2e",
+            "groupOutline": "#378ADD"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "8px",
+            "widgetGap": "6px"
+        }
+    },
+    {
+        "id": "8189e1791db1d8f4",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]
